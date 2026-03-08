@@ -2,8 +2,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { NotificationService } from '../services/notificationService';
-import { onSnapshot, updateDoc, doc } from 'firebase/firestore';
-import { db } from '../firebase';
+import { onSnapshot } from 'firebase/firestore';
 import { Bell, Volume2, VolumeX, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -56,8 +55,8 @@ export default function NotificationListener() {
         try {
             await NotificationService.markAsRead(id);
             // Local state will update via snapshot
-        } catch (e) {
-            console.error("Failed to mark read", e);
+        } catch (_e) {
+            console.error("Failed to mark read", _e);
         }
     };
 

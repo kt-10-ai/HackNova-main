@@ -7,8 +7,7 @@ import {
     getDocs,
     serverTimestamp,
     doc,
-    deleteDoc,
-    updateDoc
+    deleteDoc
 } from "firebase/firestore";
 import { db } from "../firebase";
 import { ProcessingService } from "./processingService";

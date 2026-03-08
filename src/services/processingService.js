@@ -66,7 +66,7 @@ export const ProcessingService = {
     /**
      * Generates TTS audio (Mock/Placeholder) and stores in Cloudinary.
      */
-    generateAudio: async (materialId, text, classroomName) => {
+    generateAudio: async (materialId, _text, _classroomName) => {
         try {
             console.log("Generating Audio for:", materialId);
 
@@ -156,7 +156,7 @@ export const ProcessingService = {
     /**
      * Mock Transcription for Submission Audio (Voice Answer)
      */
-    transcribeSubmissionAudio: async (submissionId, file) => {
+    transcribeSubmissionAudio: async (submissionId, _file) => {
         try {
             console.log(`Starting transcription for submission ${submissionId}...`);
 
@@ -197,7 +197,7 @@ student: "The answer to the question is that mithochondria is the powerhouse of 
     /**
      * Mock Transcription for Study Material Audio
      */
-    transcribeAudio: async (file) => {
+    transcribeAudio: async (_file) => {
         // Simulate processing time
         await new Promise(resolve => setTimeout(resolve, 3000));
 

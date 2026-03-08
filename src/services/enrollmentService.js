@@ -1,14 +1,12 @@
 
 import {
     collection,
-    addDoc,
     query,
     where,
     getDocs,
     serverTimestamp,
     doc,
     getDoc,
-    updateDoc,
     increment,
     runTransaction
 } from "firebase/firestore";

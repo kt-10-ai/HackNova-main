@@ -130,7 +130,7 @@ export default function useVoiceLogin(loginFunction) {
             // Auto-restart if in flow and TTS is quiet
             setTimeout(() => {
                 if (stepRef.current !== 'IDLE' && !isSpeakingRef.current && recognitionRef.current) {
-                    try { recognitionRef.current.start(); } catch (e) { }
+                    try { recognitionRef.current.start(); } catch (_e) { /* ignore */ }
                 }
             }, 100);
         };
@@ -162,12 +162,12 @@ export default function useVoiceLogin(loginFunction) {
         if (!recognition) return;
 
         if (isSpeaking) {
-            try { recognition.stop(); } catch (e) { }
+            try { recognition.stop(); } catch (_e) { /* ignore */ }
         } else {
             if (step !== 'IDLE') {
                 // Delay start to avoid picking up tail of TTS
                 setTimeout(() => {
-                    try { recognition.start(); } catch (e) { }
+                    try { recognition.start(); } catch (_e) { /* ignore */ }
                 }, 200);
             }
         }
@@ -178,7 +178,7 @@ export default function useVoiceLogin(loginFunction) {
         const interval = setInterval(() => {
             if (stepRef.current !== 'IDLE' && !isSpeakingRef.current && !isMicActive && recognitionRef.current) {
                 console.log("Watchdog: Restarting stalled microphone in Login...");
-                try { recognitionRef.current.start(); } catch (e) { }
+                try { recognitionRef.current.start(); } catch (_e) { /* ignore */ }
             }
         }, 2000);
         return () => clearInterval(interval);

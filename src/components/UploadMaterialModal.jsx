@@ -17,20 +17,6 @@ export default function UploadMaterialModal({ isOpen, onClose, classroom, curren
     const handleFileChange = (e) => {
         if (e.target.files && e.target.files[0]) {
             const selectedFile = e.target.files[0];
-            // Simple validation
-            // Allowed: pdf, ppt, pptx, mp3, waav, m4a
-            const allowedTypes = [
-                'application/pdf',
-                'application/vnd.ms-powerpoint',
-                'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-                'audio/mpeg',
-                'audio/wav',
-                'audio/x-m4a'
-            ];
-            // We can also check extensions if mime type varies
-            // But let's accept mostly everything for Hackathon or be lenient?
-            // "PDF, PPT, or audio files" from prompt.
-
             setFile(selectedFile);
             if (!title) {
                 // Auto-fill title

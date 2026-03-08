@@ -47,7 +47,6 @@ import {
     getDocs,
     query,
     orderBy,
-    where,
     deleteDoc,
     doc,
     updateDoc

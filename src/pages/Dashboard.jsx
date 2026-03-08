@@ -86,7 +86,7 @@ export default function Dashboard() {
                             ...classDoc,
                             enrolledAt: enrollment.joinedAt
                         };
-                    } catch (e) {
+                    } catch (_e) {
                         return null;
                     }
                 }));
@@ -131,8 +131,8 @@ export default function Dashboard() {
         try {
             await logout();
             navigate("/login");
-        } catch (e) {
-            console.error("Failed to log out", e);
+        } catch (_e) {
+            console.error("Failed to log out", _e);
         }
     }
 

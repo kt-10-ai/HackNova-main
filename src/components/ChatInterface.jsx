@@ -84,7 +84,7 @@ export default function ChatInterface({ material, currentUser, onClose }) {
             // Auto-speak the response if user used voice? (Optional cool feature)
             // if (textOverride) speak(answer); 
 
-        } catch (err) {
+        } catch (_err) {
             setMessages(prev => [...prev, { role: 'ai', text: "Sorry, I encountered an error. Please try again." }]);
         } finally {
             setLoading(false);

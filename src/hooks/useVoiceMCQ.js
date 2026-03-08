@@ -179,7 +179,7 @@ export default function useVoiceMCQ(user, questions, activeIndex, setActiveIndex
             // Restart loops
             setTimeout(() => {
                 if (!isSpeaking && recognitionRef.current) {
-                    try { recognitionRef.current.start(); } catch (e) { }
+                    try { recognitionRef.current.start(); } catch (_e) { /* ignore */ }
                 }
             }, 500);
         };
@@ -189,7 +189,7 @@ export default function useVoiceMCQ(user, questions, activeIndex, setActiveIndex
         };
 
         recognitionRef.current = recognition;
-        try { recognition.start(); } catch (e) { }
+        try { recognition.start(); } catch (_e) { /* ignore */ }
 
         return () => {
             recognitionRef.current = null;
@@ -206,12 +206,12 @@ export default function useVoiceMCQ(user, questions, activeIndex, setActiveIndex
         if (!recognition) return;
 
         if (isSpeaking) {
-            try { recognition.stop(); } catch (e) { }
+            try { recognition.stop(); } catch (_e) { /* ignore */ }
         } else {
             // Restart mic when speech stops
             setTimeout(() => {
                 if (!isListening && recognitionRef.current) {
-                    try { recognitionRef.current.start(); } catch (e) { }
+                    try { recognitionRef.current.start(); } catch (_e) { /* ignore */ }
                 }
             }, 500);
         }

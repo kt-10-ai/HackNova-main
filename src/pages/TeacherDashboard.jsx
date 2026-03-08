@@ -9,12 +9,6 @@ import {
     Link2, Pencil, Plus, Clipboard
 } from 'lucide-react';
 
-const actionCardsDataPlaceholder = [
-    { label: 'Total students', value: 0, icon: <Users size={40} color="#8FB8A2" />, bgColor: '#FFFFFF' },
-    { label: 'Active Classes', value: 0, icon: <BookOpen size={40} color="#E58B7B" />, bgColor: '#FFFFFF' },
-    { label: 'Notifications', value: '0', icon: <Bell size={40} color="#F2C572" fill="#F2C572" />, bgColor: '#FFFFFF' }
-];
-
 
 const Sidebar = ({ students, onLogout }) => (
     <aside className="sidebar">
@@ -151,7 +145,7 @@ const SimpleCalendar = () => {
     );
 };
 
-const TeacherDashboard = ({ user, classrooms, assignments, totalStudents, students, onCreateClass, onCreateAssignment, onLogout }) => {
+const TeacherDashboard = ({ classrooms, assignments, totalStudents, students, onCreateClass, onCreateAssignment, onLogout }) => {
     const navigate = useNavigate();
 
     // Helper for random colors

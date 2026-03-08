@@ -178,7 +178,7 @@ export default function useVoiceDashboard(user, classrooms = [], assignments = [
             setIsListening(false);
             setTimeout(() => {
                 if (!isSpeakingRef.current && recognitionRef.current) {
-                    try { recognitionRef.current.start(); } catch (e) { }
+                    try { recognitionRef.current.start(); } catch (_e) { /* ignore */ }
                 }
             }, 500);
         };
@@ -192,7 +192,7 @@ export default function useVoiceDashboard(user, classrooms = [], assignments = [
         recognitionRef.current = recognition;
 
         // Initial Start
-        try { recognition.start(); } catch (e) { }
+        try { recognition.start(); } catch (_e) { /* ignore */ }
 
         return () => {
             recognitionRef.current = null;
@@ -209,11 +209,11 @@ export default function useVoiceDashboard(user, classrooms = [], assignments = [
         if (!recognition) return;
 
         if (isSpeaking) {
-            try { recognition.stop(); } catch (e) { }
+            try { recognition.stop(); } catch (_e) { /* ignore */ }
         } else {
             setTimeout(() => {
                 if (!isListening && recognitionRef.current) {
-                    try { recognitionRef.current.start(); } catch (e) { }
+                    try { recognitionRef.current.start(); } catch (_e) { /* ignore */ }
                 }
             }, 500);
         }

@@ -5,7 +5,6 @@ import { db } from '../firebase';
 import { AIService } from '../services/aiService';
 import { ArrowLeft, Send, Bot, User, FileText, Sparkles } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
-import { motion, AnimatePresence } from 'framer-motion';
 
 export default function StudyMaterialViewer() {
     const { materialId } = useParams();
@@ -82,7 +81,7 @@ export default function StudyMaterialViewer() {
             };
 
             setMessages(prev => [...prev, aiMessage]);
-        } catch (error) {
+        } catch (_error) {
             setMessages(prev => [...prev, {
                 id: Date.now(),
                 role: 'ai',

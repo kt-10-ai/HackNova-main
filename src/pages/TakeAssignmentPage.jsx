@@ -6,11 +6,12 @@ import { QuestionService } from '../services/questionService';
 import MCQQuestion from '../components/assignment/MCQQuestion';
 import WrittenAssignmentInterface from '../components/assignment/WrittenAssignmentInterface';
 import { ArrowLeft, Save, Send, Clock, AlertTriangle } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import useTTS from '../hooks/useTTS';
 import useVoiceMCQ from '../hooks/useVoiceMCQ';
 
 import { SubmissionService } from '../services/submissionService';
+import { ProcessingService } from '../services/processingService';
 
 export default function TakeAssignmentPage() {
     const { id } = useParams();

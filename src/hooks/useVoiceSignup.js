@@ -207,7 +207,7 @@ export default function useVoiceSignup(signupFunction) {
             // Auto-restart logic
             setTimeout(() => {
                 if (stepRef.current !== 'IDLE' && !isSpeakingRef.current && recognitionRef.current) {
-                    try { recognitionRef.current.start(); } catch (e) { }
+                    try { recognitionRef.current.start(); } catch (_e) { /* ignore */ }
                 }
             }, 100);
         };
@@ -239,11 +239,11 @@ export default function useVoiceSignup(signupFunction) {
         if (!recognition) return;
 
         if (isSpeaking) {
-            try { recognition.stop(); } catch (e) { }
+            try { recognition.stop(); } catch (_e) { /* ignore */ }
         } else {
             if (step !== 'IDLE') {
                 setTimeout(() => {
-                    try { recognition.start(); } catch (e) { }
+                    try { recognition.start(); } catch (_e) { /* ignore */ }
                 }, 200);
             }
         }
@@ -254,7 +254,7 @@ export default function useVoiceSignup(signupFunction) {
         const interval = setInterval(() => {
             if (stepRef.current !== 'IDLE' && !isSpeakingRef.current && !isMicActive && recognitionRef.current) {
                 console.log("Watchdog: Restarting stalled microphone in Signup...");
-                try { recognitionRef.current.start(); } catch (e) { }
+                try { recognitionRef.current.start(); } catch (_e) { /* ignore */ }
             }
         }, 2000);
         return () => clearInterval(interval);

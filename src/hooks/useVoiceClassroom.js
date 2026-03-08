@@ -134,7 +134,7 @@ export default function useVoiceClassroom(user, materials = [], assignments = []
             setIsListening(false);
             setTimeout(() => {
                 if (!isSpeakingRef.current && recognitionRef.current) {
-                    try { recognitionRef.current.start(); } catch (e) { }
+                    try { recognitionRef.current.start(); } catch (_e) { /* ignore */ }
                 }
             }, 500);
         };
@@ -146,7 +146,7 @@ export default function useVoiceClassroom(user, materials = [], assignments = []
         };
 
         recognitionRef.current = recognition;
-        try { recognition.start(); } catch (e) { }
+        try { recognition.start(); } catch (_e) { /* ignore */ }
 
         return () => {
             recognitionRef.current = null;
@@ -163,11 +163,11 @@ export default function useVoiceClassroom(user, materials = [], assignments = []
         if (!recognition) return;
 
         if (isSpeaking) {
-            try { recognition.stop(); } catch (e) { }
+            try { recognition.stop(); } catch (_e) { /* ignore */ }
         } else {
             setTimeout(() => {
                 if (!isListening && recognitionRef.current) {
-                    try { recognitionRef.current.start(); } catch (e) { }
+                    try { recognitionRef.current.start(); } catch (_e) { /* ignore */ }
                 }
             }, 500);
         }

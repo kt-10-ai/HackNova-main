@@ -1,7 +1,6 @@
 
 import {
     collection,
-    addDoc,
     query,
     where,
     getDocs,

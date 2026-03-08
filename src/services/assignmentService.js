@@ -8,8 +8,7 @@ import {
     query,
     where,
     getDocs,
-    getDoc,
-    orderBy
+    getDoc
 } from "firebase/firestore";
 
 const ASSIGNMENTS_COLLECTION = "assignments";

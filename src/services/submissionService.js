@@ -1,10 +1,9 @@
 import { db } from "../firebase";
 import {
     collection,
-    addDoc,
-    setDoc,
     doc,
     getDoc,
+    updateDoc,
     serverTimestamp,
     query,
     where,

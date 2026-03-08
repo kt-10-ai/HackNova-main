@@ -6,7 +6,7 @@ import { QuestionService } from '../services/questionService';
 import { ArrowLeft, User, CheckCircle, Clock, FileText, Mic, Image as ImageIcon, ExternalLink, Save } from 'lucide-react';
 
 export default function TeacherAssignmentView() {
-    const { classroomId, assignmentId } = useParams();
+    const { assignmentId } = useParams();
     const navigate = useNavigate();
 
     const [assignment, setAssignment] = useState(null);

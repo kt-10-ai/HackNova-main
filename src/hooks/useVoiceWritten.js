@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import useTTS from './useTTS';
 
 export default function useVoiceWritten(user, assignment, onTranscript, onAudioComplete) {
-    const { speak, isSpeaking, cancel: stopTTS } = useTTS();
+    const { speak, isSpeaking } = useTTS();
 
     // States: IDLE, READING, COUNTDOWN, RECORDING, PROCESSING, FINISHED
     const [status, setStatus] = useState('IDLE');
